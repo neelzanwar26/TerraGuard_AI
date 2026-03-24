@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+env/
+.env
+.venv/
+
+# PyTorch / ML Models
+*.pth
+*.pt
+*.onnx
+*.pb
+*.h5
+*.hdf5
+runs/
+inference_results.pth
+
+# Datasets and Images
+images/
+test.csv
+train.csv
+test_v2.csv
+prediction_sample_*.png
+prediction_comparison.png
+training_history.png
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
