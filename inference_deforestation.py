@@ -135,8 +135,8 @@ def create_comparison_grid(predictions, targets, images1, images2, num_samples=4
         axes[i, 3].axis('off')
     
     plt.tight_layout()
-    plt.savefig('prediction_comparison.png', dpi=150, bbox_inches='tight')
-    print("✓ Saved comparison grid to 'prediction_comparison.png'")
+    plt.savefig('output/prediction_comparison.png', dpi=150, bbox_inches='tight')
+    print("✓ Saved comparison grid to 'output/prediction_comparison.png'")
     plt.close()
 
 # =====================================================================
@@ -195,7 +195,7 @@ def predict_batch(model, dataloader, device, save_visualizations=True):
                     visualize_prediction(
                         img1[j], img2[j], 
                         outputs[j], targets[j],
-                        save_path=f'prediction_sample_{i}_{j}.png'
+                        save_path=f'output/prediction_sample_{i}_{j}.png'
                     )
     
     # Concatenate all results
@@ -250,7 +250,7 @@ def evaluate_model(predictions, targets):
 
 def main():
     # Configuration
-    MODEL_PATH = 'best_deforestation_model.pth'
+    MODEL_PATH = 'models/best_deforestation_model.pth'
     IMAGE_SIZE = 256
     BATCH_SIZE = 4
     
@@ -270,8 +270,8 @@ def main():
     # Load test dataset
     print("Loading test dataset...")
     test_dataset = DeforestationDataset(
-        csv_file='test.csv',
-        root_dir='images',
+        csv_file='data/test.csv',
+        root_dir='data/images',
         transform=transform
     )
     
@@ -298,8 +298,8 @@ def main():
         'sample_ious': sample_ious
     }
     
-    torch.save(results, 'inference_results.pth')
-    print("\n✓ Inference results saved to 'inference_results.pth'")
+    torch.save(results, 'output/inference_results.pth')
+    print("\n✓ Inference results saved to 'output/inference_results.pth'")
     
     print("\n" + "="*60)
     print("INFERENCE COMPLETED SUCCESSFULLY!")

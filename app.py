@@ -38,7 +38,7 @@ st.sidebar.markdown("""
 # ==========================================
 @st.cache_resource
 def load_ai_model():
-    model_path = 'best_deforestation_model.pth'
+    model_path = 'models/best_deforestation_model.pth'
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     
     # Initialize architecture (6 channels in, 1 channel out)
@@ -55,7 +55,7 @@ def load_ai_model():
 model, device, is_model_loaded = load_ai_model()
 
 if not is_model_loaded:
-    st.error("Error: Could not load the AI model weights (`best_deforestation_model.pth`). Make sure you have trained the model or downloaded the pretrained weights into the project folder.")
+    st.error("Error: Could not load the AI model weights (`models/best_deforestation_model.pth`). Make sure you have trained the model or downloaded the pretrained weights into the project folder.")
     st.stop()
 
 # ==========================================
@@ -127,13 +127,13 @@ if before_file and after_file:
     st.markdown("---")
     st.subheader("Input Satellite Imagery")
     c1, c2 = st.columns(2)
-    c1.image(img_before_raw, caption="Before (Time 1)", use_container_width=True)
-    c2.image(img_after_raw, caption="After (Time 2)", use_container_width=True)
+    c1.image(img_before_raw, caption="Before (Time 1)", width='stretch')
+    c2.image(img_after_raw, caption="After (Time 2)", width='stretch')
     
     st.markdown("---")
     
     # Action Button
-    if st.button("🚀 Run AI Analysis", use_container_width=True, type="primary"):
+    if st.button("🚀 Run AI Analysis", width='stretch', type="primary"):
         with st.spinner("Analyzing temporal changes via Siamese U-Net..."):
             # Preprocess
             tensor_before = preprocess_image(img_before_raw)
@@ -153,10 +153,10 @@ if before_file and after_file:
             r1, r2 = st.columns(2)
             
             # Display binary map
-            r1.image(mask_prediction, caption="Binary Probability Mask (White = Deforestation)", use_container_width=True, clamp=True)
+            r1.image(mask_prediction, caption="Binary Probability Mask (White = Deforestation)", width='stretch', clamp=True)
             
             # Display intuitive overlay
-            r2.image(overlay_result, caption="AI Detection Overlaid on 'After' Image (Red = Areas Cleared)", use_container_width=True)
+            r2.image(overlay_result, caption="AI Detection Overlaid on 'After' Image (Red = Areas Cleared)", width='stretch')
             
             # Quantitative Metrics Mockup (Extrapolated for display)
             total_pixels = mask_prediction.size

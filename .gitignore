@@ -9,23 +9,14 @@ env/
 .venv/
 
 # PyTorch / ML Models
+models/
 *.pth
 *.pt
 *.onnx
-*.pb
-*.h5
-*.hdf5
-runs/
-inference_results.pth
 
-# Datasets and Images
-images/
-test.csv
-train.csv
-test_v2.csv
-prediction_sample_*.png
-prediction_comparison.png
-training_history.png
+# Project Specific Data & Heavy Output
+data/
+output/
 
 # IDE / OS
 .vscode/

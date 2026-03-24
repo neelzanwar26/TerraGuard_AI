@@ -163,7 +163,7 @@ def main():
     # Hyperparameters
     BATCH_SIZE = 4
     LEARNING_RATE = 0.001
-    NUM_EPOCHS = 50
+    NUM_EPOCHS = 3  # Reduced from 50 for quick demonstration
     IMAGE_SIZE = 256  # Resize to 256x256 for faster training
     
     # Data transforms
@@ -176,8 +176,8 @@ def main():
     # Load datasets
     print("Loading datasets...")
     train_dataset = DeforestationDataset(
-        csv_file='train.csv',
-        root_dir='images',
+        csv_file='data/train.csv',
+        root_dir='data/images',
         transform=transform
     )
     
@@ -257,7 +257,7 @@ def main():
                 'optimizer_state_dict': optimizer.state_dict(),
                 'val_iou': val_iou,
                 'val_metrics': val_metrics
-            }, 'best_deforestation_model.pth')
+            }, 'models/best_deforestation_model.pth')
             print(f"✓ Saved best model with IoU: {val_iou:.4f}")
         
         print()
@@ -268,7 +268,7 @@ def main():
         'model_state_dict': model.state_dict(),
         'optimizer_state_dict': optimizer.state_dict(),
         'history': history
-    }, 'final_deforestation_model.pth')
+    }, 'models/final_deforestation_model.pth')
     
     print("\n" + "="*50)
     print("Training completed!")
@@ -303,8 +303,8 @@ def plot_training_history(history):
     axes[1].grid(True)
     
     plt.tight_layout()
-    plt.savefig('training_history.png', dpi=150, bbox_inches='tight')
-    print("\n✓ Training history plot saved as 'training_history.png'")
+    plt.savefig('output/training_history.png', dpi=150, bbox_inches='tight')
+    print("\n✓ Training history plot saved as 'output/training_history.png'")
     plt.close()
 
 if __name__ == '__main__':
